@@ -62,7 +62,7 @@ static const GameDef g_game = {
 #elif defined(GAME_DS)
 static const GameDef g_game = {
     "DESERT STRIKE", NULL, "DESERT STRIKE", "Desert Strike Recomp",
-    "DesertStrikeSNESRecomp.exe", "mpolizel/DSSNESRecomp", "0.2.1", 0x4ce26787u,
+    "DesertStrikeSNESRecomp.exe", "mpolizel/DSSNESRecomp", "0.2.2", 0x4ce26787u,
     1, NULL, "ONE PLAYER GAME.", NULL,
     NULL, NULL, NULL, NULL, 0, NULL, NULL,
     {200, 152, 64}, {112, 80, 24}, {136, 104, 56},
