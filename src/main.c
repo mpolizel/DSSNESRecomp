@@ -44,6 +44,7 @@
 
 #include "config.h"
 #include "ds_update.h"
+#include "ds_achievements.h"
 #include <string.h>
 
 #ifdef RECOMP_LAUNCHER
@@ -177,6 +178,9 @@ static void DsAfterConfig(void)
     DsUpdateCheckOnStart(SNES_GAME_VERSION);
 }
 
+static void DsRomLoaded(const uint8_t *rom, size_t size) { (void)rom; (void)size; DsAchStart(); }
+static void DsAfterFrame(const SnesDesktopHostFrameStats *stats) { (void)stats; DsAchFrame(); }
+
 static const SnesDesktopHostGame kGameHost = {
     .display_name        = "Desert Strike",
     .window_title        = "Desert Strike",
@@ -190,6 +194,9 @@ static const SnesDesktopHostGame kGameHost = {
     .num_players         = 1,
     .shader_supported    = 1,
     .after_config        = DsAfterConfig,
+    .on_rom_loaded       = DsRomLoaded,
+    .after_run_frame     = DsAfterFrame,
+    .on_shutdown         = DsAchStop,
 #ifdef RECOMP_LAUNCHER
     .configure_launcher  = DsConfigureLauncher,
 #endif

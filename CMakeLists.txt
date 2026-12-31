@@ -40,6 +40,7 @@ add_executable(DesertStrikeSNESRecomp
     ${SNESRECOMP_RUNNER_SOURCES}
     src/main.c
     src/ds_update.c
+    src/ds_achievements.c
     src/host_contract.c
     src/game_rtl.c
     src/gen_stubs.c
@@ -92,6 +93,10 @@ target_compile_definitions(DesertStrikeSNESRecomp PRIVATE
     SNES_GAME_TITLE="Desert Strike"
 )
 snesrecomp_target_sdl(DesertStrikeSNESRecomp)
+
+# Recomp Achievements (RecompLauncher), src/ds_achievements.c.
+add_subdirectory("${CMAKE_SOURCE_DIR}/ext/rl-achievements/sdk" "${CMAKE_BINARY_DIR}/rl_achievements" EXCLUDE_FROM_ALL)
+target_link_libraries(DesertStrikeSNESRecomp PRIVATE rl_achievements)
 
 # The desktop host: launcher flow, ROM resolution, config.ini + [KeyMap],
 # window + SDL/OpenGL presenters, audio, gamepads, the save-state browser and
